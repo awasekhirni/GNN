@@ -1,0 +1,28 @@
+# GNN Learning Modules -
+
+
+# (Core Spectral & Spatial Convolutions)
+# Required packages (tested versions shown; newer minor versions generally work).
+#
+#   pip3 install -r requirements.txt
+#
+# CPU-only PyTorch is sufficient: every module runs in seconds on a laptop.
+ 
+# --- core scientific stack (tested) -----------------------------------------
+numpy>=2.1,<3
+pandas>=2.2,<3
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
+pydantic>=2.9,<3
+ 
+# --- deep learning (tested) -------------------------------------------------
+# Install the CPU wheel if you do not need CUDA:
+#   pip3 install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+ 
+# --- optional: enables the exact-match cross-checks against PyG layers ------
+# NOTE compatibility: the latest torch_geometric (2.8.1) does not yet support
+# torch >= 2.16 (it calls torch.jit.script, removed in very recent torch).
+# Every module degrades gracefully without it - only the "exact match vs PyG"
+# self-test is skipped. Tested combination: torch 2.7.1 + torch_geometric 2.6.1.
+# torch_geometric>=2.6,<2.7
